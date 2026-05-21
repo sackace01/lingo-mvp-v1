@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LINGO · B2B AI 电商设计平台</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <div>
+          <div class="brand-name">LINGO</div>
+          <div class="brand-sub">AI 电商设计生产平台</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section sidebar-block" data-sidebar-block data-collapse-priority="5">
+        <div class="sidebar-label">项目组</div>
+        <div class="sidebar-body">
+          <button class="project-group is-active" type="button" data-project-group>
+            <i data-lucide="folder-kanban"></i>
+            <span><strong>青柚电商品牌组</strong><small>香氛与家清</small></span>
+          </button>
+          <button class="project-group" type="button" data-project-group>
+            <i data-lucide="folder"></i>
+            <span><strong>家电爆品组</strong><small>空气炸锅 / 净水器</small></span>
+          </button>
+          <button class="project-group" type="button" data-project-group>
+            <i data-lucide="folder"></i>
+            <span><strong>美妆详情页组</strong><small>长图与切片</small></span>
+          </button>
+        </div>
+      </div>
+
+      <section class="current-project-card sidebar-block" data-sidebar-block data-collapse-priority="4">
+        <div class="sidebar-label">当前项目</div>
+        <div class="sidebar-body">
+          <div class="current-project-head">
+            <strong>空气炸锅 · 小红书图集</strong>
+            <span class="tag warn">编辑中</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-card sidebar-block" data-sidebar-block data-collapse-priority="3">
+        <div class="sidebar-label">操作记录与快照</div>
+        <div class="sidebar-body">
+          <button class="history-item" type="button" data-go="editor">
+            <i data-lucide="rotate-ccw"></i>
+            <span><strong>价格标签调整前</strong></span>
+          </button>
+          <button class="history-item" type="button" data-go="planning">
+            <i data-lucide="history"></i>
+            <span><strong>内容结构 V3</strong></span>
+          </button>
+          <button class="history-item" type="button" data-go="results">
+            <i data-lucide="image"></i>
+            <span><strong>候选图方案 A</strong></span>
+          </button>
+        </div>
+      </section>
+
+      <div class="sidebar-section sidebar-block" data-sidebar-block data-collapse-priority="2">
+        <div class="sidebar-label">团队资源</div>
+        <div class="sidebar-body">
+          <button class="side-link" type="button" data-go="assets">
+            <i data-lucide="library"></i><span>资产与模板库</span>
+          </button>
+          <button class="side-link" type="button" data-go="team">
+            <i data-lucide="messages-square"></i><span>审阅队列</span>
+          </button>
+          <button class="side-link" type="button" data-go="mvp">
+            <i data-lucide="clipboard-check"></i><span>MVP 边界</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="team-card sidebar-block" data-sidebar-block data-collapse-priority="1">
+        <div class="sidebar-body">
+          <div class="team-card-top">
+            <span>青柚电商品牌组</span>
+            <span class="status-dot good"></span>
+          </div>
+          <div class="quota-line"><span style="width: 64%"></span></div>
+          <div class="muted tiny">本月已完成 38 / 60 个交付任务</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="page-title">
+          <div id="eyebrow">工作台</div>
+          <h1 id="pageTitle">今日生产概览</h1>
+          <p id="pageSubtitle" class="page-subtitle">围绕商品资料、内容结构、AI 生成和导出风险统一管理日常生产。</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" placeholder="搜索项目、模板、商品、备注" />
+          </label>
+          <button class="balance-pill" type="button" data-drawer="credits">
+            <strong>Pro</strong>
+            <span>余额 / 3,240</span>
+          </button>
+          <button class="icon-button" type="button" title="预览"><i data-lucide="eye"></i></button>
+          <button class="icon-button" type="button" title="分享"><i data-lucide="share-2"></i></button>
+          <button class="primary-button small" type="button" data-go="export">
+            <i data-lucide="download"></i><span>导出</span>
+          </button>
+          <button class="avatar" type="button" aria-label="账户">YZ</button>
+        </div>
+      </header>
+
+      <div class="flow-strip" aria-label="当前生产流程">
+        <div class="flow-rail">
+          <span class="flow-step" data-flow-step="task"><em>01</em>商品资料</span>
+          <span class="flow-step" data-flow-step="planning"><em>02</em>内容规划</span>
+          <span class="flow-step" data-flow-step="generate"><em>03</em>AI 生成</span>
+          <span class="flow-step" data-flow-step="results"><em>04</em>结果筛选</span>
+          <span class="flow-step" data-flow-step="editor"><em>05</em>专业编辑</span>
+          <span class="flow-step" data-flow-step="export"><em>06</em>预览导出</span>
+        </div>
+        <div class="flow-note" id="flowNote">当前在工作台，开始后将按顺序进入生产流程。</div>
+      </div>
+
+      <section class="view is-active" id="view-overview" data-title="今日生产概览" data-eyebrow="工作台" data-subtitle="围绕商品资料、内容结构、AI 生成和导出风险统一管理日常生产。">
+        <div class="dashboard-grid">
+          <div class="dashboard-main">
+            <section class="prompt-panel">
+              <div>
+                <h2>把商品变成可上架设计稿</h2>
+                <p>从商品资料、内容结构、AI 生成到专业编辑与多平台导出，统一在一个生产链路里完成。</p>
+              </div>
+              <div class="prompt-input">
+                <input id="overviewPrompt" value="为新品空气炸锅生成一组小红书种草图集，突出低油、容量和易清洁" />
+                <button class="primary-button" type="button" data-go="task">
+                  <i data-lucide="arrow-right"></i><span>新建任务</span>
+                </button>
+              </div>
+            </section>
+
+            <div class="quick-grid">
+              <button class="quick-card" type="button" data-go="task">
+                <i data-lucide="package-plus"></i>
+                <strong>新建商品任务</strong>
+                <span>商品资料输入与链接解析</span>
+              </button>
+              <button class="quick-card" type="button" data-go="planning">
+                <i data-lucide="list-tree"></i>
+                <strong>规划长图 / 图集</strong>
+                <span>先结构化，再生成视觉</span>
+              </button>
+              <button class="quick-card" type="button" data-go="assets">
+                <i data-lucide="blocks"></i>
+                <strong>从模板开始</strong>
+                <span>复用高分模板和风格配方</span>
+              </button>
+              <button class="quick-card" type="button" data-go="mvp">
+                <i data-lucide="clipboard-check"></i>
+                <strong>MVP 判断</strong>
+                <span>上线前需要补齐的边界</span>
+              </button>
+            </div>
+
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <h2>近期项目</h2>
+                  <p>按团队生产状态聚合，优先处理有备注和导出风险的项目。</p>
+                </div>
+                <button class="ghost-button" type="button">查看全部</button>
+              </div>
+              <div class="project-grid">
+                <article class="project-card" data-go="editor">
+                  <img src="./assets/03-ai-generation.png" alt="空气炸锅项目缩略图" />
+                  <div>
+                    <strong>空气炸锅 · 小红书图集</strong>
+                    <span class="muted">编辑中 · 7 页 · 2 条备注</span>
+                  </div>
+                  <span class="tag warn">待确认</span>
+                </article>
+                <article class="project-card" data-go="export">
+                  <img src="./assets/07-preview-export.png" alt="洗护套装项目缩略图" />
+                  <div>
+                    <strong>洗护套装 · 天猫长图</strong>
+                    <span class="muted">待导出 · 21 个文件</span>
+                  </div>
+                  <span class="tag good">检查通过</span>
+                </article>
+                <article class="project-card" data-go="results">
+                  <img src="./assets/04-generation-results.png" alt="咖啡机项目缩略图" />
+                  <div>
+                    <strong>咖啡机 · 主图海报</strong>
+                    <span class="muted">候选图筛选 · 8 张</span>
+                  </div>
+                  <span class="tag">生成完成</span>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <aside class="dashboard-side">
+            <section class="panel compact-panel">
+              <div class="metric-row">
+                <div>
+                  <span class="muted tiny">今日待处理</span>
+                  <strong>12</strong>
+                </div>
+                <div>
+                  <span class="muted tiny">平均 AI 分</span>
+                  <strong>86</strong>
+                </div>
+                <div>
+                  <span class="muted tiny">导出风险</span>
+                  <strong>3</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="section-head tight">
+                <h2>待处理备注</h2>
+                <span class="tag warn">5 条</span>
+              </div>
+              <div class="comment-list">
+                <button class="comment-item" type="button" data-go="editor">
+                  <span class="avatar-mini">M</span>
+                  <span><strong>价格标签太靠近商品边缘</strong><small>定位到锚点 A2 · 12 分钟前</small></span>
+                </button>
+                <button class="comment-item" type="button" data-go="planning">
+                  <span class="avatar-mini">L</span>
+                  <span><strong>第 4 页信息密度偏高</strong><small>建议拆成痛点和证明两页</small></span>
+                </button>
+                <button class="comment-item" type="button" data-go="export">
+                  <span class="avatar-mini">Q</span>
+                  <span><strong>小红书封面安全区需复查</strong><small>导出前检查项</small></span>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel mvp-glance">
+              <div class="section-head tight">
+                <h2>MVP 判断</h2>
+                <span class="tag danger">需补齐</span>
+              </div>
+              <p>文档足够支撑高保真前端 MVP；若进入真实上线，需要补齐角色权限、积分规则、平台规格、AI 失败策略等边界。</p>
+              <button class="secondary-button full" type="button" data-go="mvp">查看补充清单</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-task" data-title="创建商品任务" data-eyebrow="商品资料输入" data-subtitle="先确认商品资料、目标平台和输出形态，再进入内容结构规划。">
+        <div class="stepper">
+          <div class="step is-done">1 商品资料</div>
+          <div class="step is-current">2 内容目标</div>
+          <div class="step">3 生成设置</div>
+          <div class="step">4 编辑导出</div>
+        </div>
+
+        <div class="three-column task-layout">
+          <section class="panel form-panel">
+            <div class="section-head">
+              <div>
+                <h2>基础信息</h2>
+                <p>系统会先生成内容结构，不直接从尺寸开始生图。</p>
+              </div>
+            </div>
+            <label class="field">
+              <span>商品链接</span>
+              <div class="input-with-button">
+                <input id="productLink" value="https://shop.example.com/item/air-fryer" />
+                <button type="button" id="parseLinkButton">解析</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>商品标题</span>
+              <input id="productTitleInput" value="LINGO 空气炸锅 5L 智能可视款" />
+            </label>
+            <label class="field">
+              <span>核心卖点</span>
+              <div class="chips editable">
+                <span>低油烹饪 <button>×</button></span>
+                <span>5L 大容量 <button>×</button></span>
+                <span>可视窗口 <button>×</button></span>
+                <span>易清洗内胆 <button>×</button></span>
+              </div>
+            </label>
+            <div class="field-grid two">
+              <label class="field">
+                <span>目标平台</span>
+                <select id="platformSelect">
+                  <option>小红书</option>
+                  <option>天猫</option>
+                  <option>京东</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>输出形态</span>
+                <select id="formatSelect">
+                  <option>小红书连续图集</option>
+                  <option>电商长图</option>
+                  <option>商品海报</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>目标人群</span>
+              <textarea id="audienceInput">关注健康饮食、租房厨房空间有限、需要快速做饭的 25-35 岁城市用户。</textarea>
+            </label>
+
+            <div class="accordion is-open" id="priceAccordion">
+              <button class="accordion-head" type="button" data-toggle-accordion>
+                <span>价格与活动时间 / 可选</span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="accordion-body">
+                <div class="field-grid two">
+                  <label class="field"><span>原价</span><input id="priceInput" value="699" /></label>
+                  <label class="field"><span>活动价</span><input id="salePriceInput" value="499" /></label>
+                </div>
+                <label class="field"><span>活动信息</span><input id="campaignInput" value="618 限时立减，前 200 名赠烘焙纸" /></label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel upload-panel">
+            <div class="section-head">
+              <div>
+                <h2>商品素材</h2>
+                <p>主图、辅助图、Logo 和参考图会进入品牌与主体识别。</p>
+              </div>
+            </div>
+            <div class="upload-main">
+              <i data-lucide="image-plus"></i>
+              <strong>商品主图已识别</strong>
+              <span>主体完整 · 背景可抠图 · 商品一致性 94%</span>
+            </div>
+            <div class="thumb-grid">
+              <div class="upload-thumb">辅助图 1</div>
+              <div class="upload-thumb">辅助图 2</div>
+              <div class="upload-thumb">Logo</div>
+              <div class="upload-thumb muted-box">添加参考图</div>
+            </div>
+            <div class="brand-kit-card">
+              <div>
+                <strong>品牌资产包：LINGO 家电蓝</strong>
+                <span>字体：思源黑体 · CTA：立即入手 · 禁用词 6 个</span>
+              </div>
+              <div class="swatches"><span></span><span></span><span></span></div>
+            </div>
+          </section>
+
+          <aside class="panel helper-panel">
+            <h2>任务检查</h2>
+            <div class="check-list">
+              <div><i data-lucide="check-circle-2"></i><span>商品标题完整</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>主图主体可识别</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>已选择输出形态</span></div>
+              <div class="warn"><i data-lucide="alert-circle"></i><span>参考图用途待选择</span></div>
+            </div>
+            <div class="outline-card">
+              <strong>预计内容结构</strong>
+              <ol>
+                <li>封面钩子：少油也能香脆</li>
+                <li>痛点：小厨房做饭麻烦</li>
+                <li>卖点：5L 大容量与可视窗口</li>
+                <li>证明：清洁与用户场景</li>
+              </ol>
+            </div>
+              <button class="primary-button full" type="button" id="planningButton" data-go="planning">进入内容规划</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-planning" data-title="内容结构规划" data-eyebrow="ContentOutline" data-subtitle="先确认模块节奏、文案密度和视觉母版，再决定进入哪种生成路径。">
+        <div class="planning-layout">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>输出形态</h2>
+                <p>同一份内容大纲可切换为长图、图集、海报或详情页切片，但布局会重新计算。</p>
+              </div>
+            </div>
+            <div class="segmented" data-segmented="format">
+              <button class="is-active" type="button" data-format="小红书图集">小红书图集</button>
+              <button type="button" data-format="电商长图">电商长图</button>
+              <button type="button" data-format="商品海报">商品海报</button>
+              <button type="button" data-format="详情页切片">详情页切片</button>
+            </div>
+
+            <div class="summary-strip">
+              <div><span>当前商品</span><strong id="planningProductTitle">LINGO 空气炸锅 5L 智能可视款</strong></div>
+              <div><span>目标平台</span><strong id="planningPlatform">小红书</strong></div>
+              <div><span>输出形态</span><strong id="planningFormat">小红书图集</strong></div>
+            </div>
+
+            <div class="outline-board">
+              <article class="content-block cover">
+                <span class="block-index">01</span>
+                <div>
+                  <strong id="block1Title">封面钩子</strong>
+                  <p id="block1Text">“不用油也能炸出酥脆感？” 商品占比 62%，标题 12 字以内。</p>
+                </div>
+                <span class="tag good" id="block1Tag">强封面</span>
+              </article>
+              <article class="content-block">
+                <span class="block-index">02</span>
+                <div>
+                  <strong id="block2Title">痛点场景</strong>
+                  <p id="block2Text">小厨房油烟、清洁麻烦、外卖频率高，用场景图降低理解成本。</p>
+                </div>
+                <span class="tag" id="block2Tag">中密度</span>
+              </article>
+              <article class="content-block">
+                <span class="block-index">03</span>
+                <div>
+                  <strong id="block3Title">核心卖点</strong>
+                  <p id="block3Text">5L 容量、可视窗口、低油烹饪。保留商品主体一致性。</p>
+                </div>
+                <span class="tag warn" id="block3Tag">需拆分</span>
+              </article>
+              <article class="content-block">
+                <span class="block-index">04</span>
+                <div>
+                  <strong id="block4Title">证明与收口</strong>
+                  <p id="block4Text">清洁步骤、用户评价、618 活动 CTA，控制文案密度。</p>
+                </div>
+                <span class="tag" id="block4Tag">低密度</span>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel">
+            <h2>视觉母版</h2>
+            <div class="master-preview">
+              <div class="mini-poster">
+                <span>LOW OIL</span>
+                <strong>少油也酥脆</strong>
+                <em>5L 可视空气炸锅</em>
+              </div>
+            </div>
+            <div class="property-list">
+              <div><span>字体</span><strong>思源黑体 / DIN</strong></div>
+              <div><span>品牌色</span><strong>#2563FF / #12B76A</strong></div>
+              <div><span>商品占比</span><strong>58% - 66%</strong></div>
+              <div><span>平台安全区</span><strong>小红书 92%</strong></div>
+            </div>
+            <h2>结构检查</h2>
+            <div class="check-list">
+              <div><i data-lucide="check-circle-2"></i><span>封面钩子明确</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>页间节奏完整</span></div>
+              <div class="warn"><i data-lucide="alert-circle"></i><span>第 3 页卖点过多</span></div>
+            </div>
+            <button class="primary-button full" type="button" id="confirmOutlineButton" data-go="generate">确认大纲并生成</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-generate" data-title="AI 生成设置" data-eyebrow="多模型生图" data-subtitle="在内容结构约束下选择模型、原创度和局部控制，再开始生成候选图。">
+        <div class="generation-layout">
+          <section class="panel generator-panel">
+            <div class="section-head">
+              <div>
+                <h2>提示词与参考控制</h2>
+                <p>参考图先解析为风格描述，再通过原创化参数重组构图、色彩和场景。</p>
+              </div>
+              <button class="secondary-button" type="button" data-open-modal="polish">
+                <i data-lucide="wand-sparkles"></i><span>AI 润色</span>
+              </button>
+            </div>
+            <div class="summary-strip compact">
+              <div><span>项目</span><strong id="generateProjectTitle">LINGO 空气炸锅 5L 智能可视款</strong></div>
+              <div><span>平台 / 形态</span><strong id="generateTarget">小红书 / 小红书图集</strong></div>
+              <div><span>预估单次消耗</span><strong id="generateCredits">10 积分</strong></div>
+            </div>
+            <label class="field">
+              <span>生成提示词</span>
+              <textarea id="promptText">浅色厨房场景，一台白色可视空气炸锅作为主体，突出少油、酥脆、5L 大容量。画面适合小红书封面，标题清晰，商品占比高，背景清爽。</textarea>
+            </label>
+            <div class="reference-grid">
+              <article class="reference-card is-active">
+                <img src="./assets/02-product-task.png" alt="商品参考图" />
+                <strong>商品主图</strong>
+                <span>强参考自有资产</span>
+              </article>
+              <article class="reference-card">
+                <img src="./assets/01-dashboard.png" alt="氛围参考图" />
+                <strong>氛围参考</strong>
+                <span>只参考色彩 / 光影</span>
+              </article>
+              <article class="reference-card muted-box">
+                <i data-lucide="plus"></i>
+                <strong>添加参考图</strong>
+              </article>
+            </div>
+            <div class="control-grid">
+              <div class="control-card">
+                <div class="section-head tight">
+                  <h3>原创度控制</h3>
+                  <span id="originValue" class="tag">50%</span>
+                </div>
+                <input id="originRange" type="range" min="0" max="100" value="50" />
+                <div class="range-labels"><span>更接近参考</span><span>更原创</span></div>
+                <p id="originHint" class="hint warn-text">非 100% 时需要明确主体优先提示词，避免商品主体被改写。</p>
+              </div>
+              <div class="control-card">
+                <div class="section-head tight">
+                  <h3>生成张数</h3>
+                  <span class="tag">4 张</span>
+                </div>
+                <div class="step-count">
+                  <button type="button">−</button>
+                  <strong>4</strong>
+                  <button type="button">+</button>
+                </div>
+                <p class="hint">约 10 积分 / 可切换模型调整</p>
+              </div>
+              <div class="control-card">
+                <div class="section-head tight">
+                  <h3>尺寸设置</h3>
+                  <span class="tag" id="sizePresetTag">1080×1440</span>
+                </div>
+                <label class="field">
+                  <span>尺寸预设</span>
+                  <select id="sizePresetSelect">
+                    <option>小红书图集 1080×1440</option>
+                    <option>商品海报 1080×1350</option>
+                    <option>电商长图 1242×1660</option>
+                    <option>详情页切片 750×1200</option>
+                    <option>自定义尺寸</option>
+                  </select>
+                </label>
+                <div class="field-grid two compact-fields">
+                  <label class="field"><span>宽</span><input id="sizeWidth" value="1080" /></label>
+                  <label class="field"><span>高</span><input id="sizeHeight" value="1440" /></label>
+                </div>
+                <p class="hint" id="sizeHint">当前按照小红书图集比例输出，后续可继续重算布局。</p>
+              </div>
+            </div>
+            <label class="field subject-field" id="subjectField">
+              <span>主体优先提示词</span>
+              <div class="input-with-button">
+                <input value="必须保留白色空气炸锅、可视窗口、蓝色品牌 Logo、标题“少油也酥脆”。" />
+                <button type="button" data-open-modal="polish">润色</button>
+              </div>
+            </label>
+          </section>
+
+          <aside class="panel model-panel">
+            <h2>模型选择</h2>
+            <div class="model-list">
+              <button class="model-card is-active" type="button" data-model="OpenAI Images" data-cost="10">
+                <span class="model-icon blue">O</span>
+                <span><strong>OpenAI Images</strong><small>文字能力强 · 商品一致性高</small></span>
+                <em>约 45 秒</em>
+              </button>
+              <button class="model-card" type="button" data-model="Google Imagen" data-cost="12">
+                <span class="model-icon green">G</span>
+                <span><strong>Google Imagen</strong><small>写实场景 · 光影稳定</small></span>
+                <em>约 60 秒</em>
+              </button>
+              <button class="model-card disabled" type="button" data-model="Midjourney" data-cost="0">
+                <span class="model-icon black">M</span>
+                <span><strong>Midjourney</strong><small>合规占位 · 外部使用说明</small></span>
+                <em>不可自动生成</em>
+              </button>
+              <button class="model-card" type="button" data-model="Seedream" data-cost="8">
+                <span class="model-icon orange">S</span>
+                <span><strong>Seedream</strong><small>国货场景 · 速度优先</small></span>
+                <em>约 30 秒</em>
+              </button>
+            </div>
+            <div class="operation-card">
+              <div>
+                <strong id="selectedModel">OpenAI Images</strong>
+                <span id="selectedCost">预计消耗约 10 积分</span>
+              </div>
+              <button class="primary-button full" type="button" id="generateButton">
+                <i data-lucide="sparkles"></i><span>开始生成</span>
+              </button>
+              <p class="hint">生成前会执行提示词自审、品牌禁词检查和参考图相似风险检查。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-results" data-title="生成结果筛选" data-eyebrow="候选图" data-subtitle="筛选进入编辑器的方案，同时查看原创度、文字可读性和商品一致性。">
+        <div class="results-layout">
+          <section class="panel result-gallery">
+            <div class="section-head">
+              <div>
+                <h2>候选图</h2>
+                <p id="resultsSummary">选择 2 张以上可对比；确认后进入专业编辑器。</p>
+              </div>
+              <div class="button-row">
+                <button class="secondary-button" type="button">对比</button>
+                <button class="primary-button" type="button" data-go="editor">进入编辑</button>
+              </div>
+            </div>
+            <div class="candidate-grid">
+              <article class="candidate-card is-selected" data-candidate="01" data-score="86" data-model="OpenAI Images" data-consistency="94 / 100" data-readability="88 / 100" data-risk="低">
+                <div class="poster-art blue">
+                  <span>LOW OIL</span><strong>少油也酥脆</strong><em>5L 可视空气炸锅</em>
+                </div>
+                <div><strong>方案 A · 清爽厨房</strong><span class="tag good">原创度 86</span></div>
+              </article>
+              <article class="candidate-card" data-candidate="02" data-score="79" data-model="Google Imagen" data-consistency="91 / 100" data-readability="84 / 100" data-risk="低">
+                <div class="poster-art green">
+                  <span>CRISPY</span><strong>一锅做全家餐</strong><em>低油快手晚餐</em>
+                </div>
+                <div><strong>方案 B · 家庭餐桌</strong><span class="tag">原创度 79</span></div>
+              </article>
+              <article class="candidate-card" data-candidate="03" data-score="73" data-model="Seedream" data-consistency="89 / 100" data-readability="71 / 100" data-risk="中">
+                <div class="poster-art coral">
+                  <span>618 NEW</span><strong>厨房效率翻倍</strong><em>可视窗口不翻车</em>
+                </div>
+                <div><strong>方案 C · 促销强化</strong><span class="tag warn">文字偏密</span></div>
+              </article>
+              <article class="candidate-card" data-candidate="04" data-score="82" data-model="OpenAI Images" data-consistency="90 / 100" data-readability="91 / 100" data-risk="低">
+                <div class="poster-art slate">
+                  <span>HEALTHY</span><strong>空气炸锅新手友好</strong><em>清洁只要三步</em>
+                </div>
+                <div><strong>方案 D · 教程风</strong><span class="tag good">低风险</span></div>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel result-detail">
+            <h2 id="candidateTitle">方案 A · 清爽厨房</h2>
+            <div class="score-ring">86</div>
+            <div class="property-list">
+              <div><span>模型</span><strong id="detailModel">OpenAI Images</strong></div>
+              <div><span>商品一致性</span><strong id="detailConsistency">94 / 100</strong></div>
+              <div><span>文字可读性</span><strong id="detailReadability">88 / 100</strong></div>
+              <div><span>原创风险</span><strong id="detailRisk">低</strong></div>
+            </div>
+            <h2>风险提示</h2>
+            <div class="check-list">
+              <div><i data-lucide="check-circle-2"></i><span>商品主体完整</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>平台安全区通过</span></div>
+              <div class="warn"><i data-lucide="alert-circle"></i><span>价格信息未绑定图层</span></div>
+            </div>
+            <div class="bottom-bar">
+              <button class="secondary-button" type="button">收藏</button>
+              <button class="secondary-button" type="button">下载小样</button>
+              <button class="primary-button" type="button" data-go="editor">进入编辑</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view editor-view" id="view-editor" data-title="专业编辑器" data-eyebrow="DesignCanvas" data-subtitle="围绕画板、图层、锚点和可回退历史进行局部可控修改。">
+        <div class="editor-shell">
+          <div class="editor-top">
+            <div class="button-row">
+              <button class="tool-button is-active" title="选择"><i data-lucide="mouse-pointer-2"></i></button>
+              <button class="tool-button" title="文字"><i data-lucide="type"></i></button>
+              <button class="tool-button" title="形状"><i data-lucide="box-select"></i></button>
+              <button class="tool-button" title="锚点"><i data-lucide="map-pin-plus"></i></button>
+              <button class="tool-button" title="备注"><i data-lucide="message-square-plus"></i></button>
+            </div>
+            <div class="editor-path">
+              <span>商品输入</span><i data-lucide="chevron-right"></i><span>内容规划</span><i data-lucide="chevron-right"></i><strong>编辑</strong>
+            </div>
+            <button class="black-button" type="button" data-go="export"><i data-lucide="download"></i><span>导出</span></button>
+          </div>
+
+          <aside class="editor-left">
+            <div class="panel-flat">
+              <div class="tabs">
+                <button class="is-active" type="button">图层</button>
+                <button type="button">素材</button>
+              </div>
+              <div class="layer-list">
+                <button class="layer-item is-active">
+                  <i data-lucide="box"></i>
+                  <span>商品主体</span>
+                  <em class="layer-state is-locked"></em>
+                  <em class="layer-flag"></em>
+                </button>
+                <button class="layer-item">
+                  <i data-lucide="type"></i>
+                  <span>主标题</span>
+                  <em class="layer-state is-editable"></em>
+                  <em class="layer-flag"></em>
+                </button>
+                <button class="layer-item">
+                  <i data-lucide="badge-percent"></i>
+                  <span>价格标签</span>
+                  <em class="layer-state is-warning"></em>
+                  <em class="layer-flag"></em>
+                </button>
+                <button class="layer-item">
+                  <i data-lucide="image"></i>
+                  <span>厨房背景</span>
+                  <em class="layer-state is-ai"></em>
+                  <em class="layer-flag"></em>
+                </button>
+                <button class="layer-item">
+                  <i data-lucide="mouse-pointer-click"></i>
+                  <span>CTA 按钮</span>
+                  <em class="layer-state is-slot"></em>
+                  <em class="layer-flag"></em>
+                </button>
+              </div>
+            </div>
+
+            <div class="edit-steps">
+              <h3>修改动作</h3>
+              <button class="step-node done" type="button">
+                <span>1</span>
+                <strong>移动价格标签</strong>
+                <em>已向内收 24px</em>
+              </button>
+              <button class="step-node done" type="button">
+                <span>2</span>
+                <strong>压缩标题换行</strong>
+                <em>文字重心更稳</em>
+              </button>
+              <button class="step-node current" type="button">
+                <span>3</span>
+                <strong>放大价格信息</strong>
+                <em>当前节点，可回退</em>
+              </button>
+              <button class="step-node" type="button">
+                <span>4</span>
+                <strong>局部生成背景</strong>
+                <em>待执行</em>
+              </button>
+            </div>
+          </aside>
+
+          <section class="canvas-area">
+            <div class="ruler-corner">0</div>
+            <div class="ruler horizontal">
+              <div class="ruler-selection ruler-selection-x" id="rulerSelectionX"></div>
+              <div class="ruler-ticks">
+                <span class="tick-label" style="left: 44px;">0</span>
+                <span class="tick-label" style="left: 144px;">100</span>
+                <span class="tick-label" style="left: 244px;">200</span>
+                <span class="tick-label" style="left: 344px;">300</span>
+                <span class="tick-label" style="left: 444px;">400</span>
+                <span class="tick-label" style="left: 544px;">500</span>
+              </div>
+            </div>
+            <div class="ruler vertical">
+              <div class="ruler-selection ruler-selection-y" id="rulerSelectionY"></div>
+              <div class="ruler-ticks">
+                <span class="tick-label" style="top: 42px;">0</span>
+                <span class="tick-label" style="top: 142px;">100</span>
+                <span class="tick-label" style="top: 242px;">200</span>
+                <span class="tick-label" style="top: 342px;">300</span>
+                <span class="tick-label" style="top: 442px;">400</span>
+                <span class="tick-label" style="top: 542px;">500</span>
+              </div>
+            </div>
+            <div class="canvas-stage">
+              <div class="artboard">
+                <div class="safe-zone"></div>
+                <div class="canvas-poster">
+                  <span class="poster-kicker" id="editorPosterKicker">LOW OIL COOKING</span>
+                  <h2 id="editorPosterTitle" class="editor-target" data-layer-target="主标题" data-x="36" data-y="76" data-w="255" data-h="92">少油也能炸出酥脆感</h2>
+                  <p id="editorPosterBody">5L 可视空气炸锅，工作日晚餐更快一点</p>
+                  <div class="product-shape editor-target" data-layer-target="商品主体" data-x="220" data-y="318" data-w="190" data-h="150"></div>
+                  <div class="price-badge selected editor-target" data-layer-target="价格标签" data-x="612" data-y="408" data-w="156" data-h="74">
+                    <strong id="editorPrice">¥499</strong><span id="editorCampaign">618 限时</span>
+                    <div class="handles"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+                  </div>
+                  <button class="poster-cta editor-target" id="editorCta" data-layer-target="CTA 按钮" data-x="36" data-y="474" data-w="110" data-h="44">立即入手</button>
+                  <span class="anchor-pin">A2</span>
+                  <div class="measure-layer">
+                    <div class="measure-guide measure-guide-x" id="measureGuideX"></div>
+                    <div class="measure-guide measure-guide-y" id="measureGuideY"></div>
+                    <div class="measure-label measure-label-top" id="measureTop">X 612</div>
+                    <div class="measure-label measure-label-left" id="measureLeft">Y 408</div>
+                    <div class="measure-size measure-size-top" id="measureWidth">W 156</div>
+                    <div class="measure-size measure-size-right" id="measureHeight">H 74</div>
+                  </div>
+                  <div class="xy-tooltip" id="xyTooltip">X 612 · Y 408 · W 156 · H 74</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="editor-right">
+            <section class="panel-flat compact-inspector">
+              <div class="section-head tight">
+                <h2 id="propertyTitle">属性</h2>
+                <span class="tag" id="propertyType">价格</span>
+              </div>
+              <div class="field-grid two compact-fields">
+                <label class="field"><span>X</span><input id="propX" value="612" /></label>
+                <label class="field"><span>Y</span><input id="propY" value="408" /></label>
+                <label class="field"><span>W</span><input id="propW" value="156" /></label>
+                <label class="field"><span>H</span><input id="propH" value="74" /></label>
+              </div>
+              <div class="field-grid two compact-fields editor-subpanel is-active" id="textFields">
+                <label class="field"><span>字号</span><input id="textFontSize" value="56" /></label>
+                <label class="field"><span>字重</span><input id="textWeight" value="700" /></label>
+              </div>
+              <label class="field editor-subpanel" id="textContentField">
+                <span>文字内容</span>
+                <textarea id="textContentInput">一张长图讲清容量与清洁力</textarea>
+              </label>
+              <div class="editor-subpanel is-active" id="priceFields">
+                <div class="field-grid two compact-fields">
+                  <label class="field"><span>价格值</span><input id="priceValueInput" value="499" /></label>
+                  <label class="field"><span>促销文案</span><input id="campaignValueInput" value="618 限时" /></label>
+                </div>
+              </div>
+              <div class="editor-subpanel" id="buttonFields">
+                <div class="field-grid two compact-fields">
+                  <label class="field"><span>圆角</span><input id="buttonRadius" value="8" /></label>
+                  <label class="field"><span>内边距</span><input id="buttonPadding" value="22" /></label>
+                </div>
+                <label class="field">
+                  <span>按钮文案</span>
+                  <input id="buttonTextInput" value="立即入手" />
+                </label>
+              </div>
+              <div class="check-list">
+                <div class="warn" id="propertyWarn"><i data-lucide="alert-circle"></i><span>价格标签接近裁切区</span></div>
+                <div><i data-lucide="check-circle-2"></i><span id="propertyPass">文字可读性通过</span></div>
+              </div>
+            </section>
+            <section class="panel-flat">
+              <h2 id="assistTitle">锚点 AI 修改</h2>
+              <div class="anchor-workflow">
+                <button class="anchor-chip is-active" type="button">A2 价格标签</button>
+                <button class="anchor-chip" type="button">A1 主标题</button>
+                <button class="anchor-chip" type="button">B1 商品主体</button>
+              </div>
+              <div class="impact-card" id="anchorDetected">
+                <strong>自动识别标签</strong>
+                <span id="anchorDetectedText">价格标签 · 促销信息区 · 靠近商品主体右下方</span>
+              </div>
+              <label class="field">
+                <span id="assistFieldLabel">局部提示词</span>
+                <textarea id="assistPrompt">让价格更醒目，但不要遮挡商品主体，保持小红书清爽风格。</textarea>
+              </label>
+              <label class="field">
+                <span>模型底座</span>
+                <select id="assistModelSelect">
+                  <option>OpenAI Images</option>
+                  <option>Google Imagen</option>
+                  <option>Seedream</option>
+                  <option>Midjourney（占位）</option>
+                </select>
+              </label>
+              <div class="impact-card" id="assistMeta">
+                <strong id="assistMetaTitle">影响范围</strong>
+                <span id="assistMetaText">锚点 A2 · 价格标签图层 · 不影响背景和商品主体</span>
+              </div>
+              <button class="primary-button full" type="button" id="assistAction">确认并局部修改</button>
+            </section>
+            <section class="panel-flat">
+              <h2>团队备注</h2>
+              <div class="comment-item static">
+                <span class="avatar-mini">M</span>
+                <span><strong>价格标签太靠边</strong><small>建议向内移动 24px</small></span>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-assets" data-title="资产与模板库" data-eyebrow="BrandKit / Template" data-subtitle="将品牌资产、模板、组件和高分风格配方沉淀为可复用能力。">
+        <div class="assets-layout">
+          <aside class="panel category-panel">
+            <h2>分类</h2>
+            <button class="category-item is-active" type="button">品牌资产</button>
+            <button class="category-item" type="button">平台模板</button>
+            <button class="category-item" type="button">长图模块</button>
+            <button class="category-item" type="button">小红书页面</button>
+            <button class="category-item" type="button">促销组件</button>
+            <button class="category-item" type="button">风格配方</button>
+          </aside>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>可复用资产</h2>
+                <p>每个资产都带权限、槽位、适用场景和使用次数。</p>
+              </div>
+              <button class="primary-button" type="button"><i data-lucide="plus"></i><span>上传资产</span></button>
+            </div>
+            <div class="asset-grid">
+              <article class="asset-card is-selected">
+                <div class="asset-preview logo-preview">LINGO</div>
+                <strong>品牌 Logo 组合</strong>
+                <span>Logo · 全团队 · 使用 128 次</span>
+              </article>
+              <article class="asset-card">
+                <div class="asset-preview tag-preview">618</div>
+                <strong>促销角标组件</strong>
+                <span>价格标签 · 可替换价格槽位</span>
+              </article>
+              <article class="asset-card">
+                <img src="./assets/06-assets-library.png" alt="模板预览" />
+                <strong>小红书封面模板</strong>
+                <span>图集封面 · 1080×1440</span>
+              </article>
+              <article class="asset-card">
+                <div class="asset-preview recipe-preview">Recipe</div>
+                <strong>清爽厨房风格配方</strong>
+                <span>OpenAI Images · 平均评分 89</span>
+              </article>
+              <article class="asset-card">
+                <div class="asset-preview cta-preview">立即入手</div>
+                <strong>CTA 按钮组</strong>
+                <span>按钮 · 小红书 / 天猫</span>
+              </article>
+              <article class="asset-card">
+                <img src="./assets/05-editor.png" alt="长图模块预览" />
+                <strong>卖点三栏模块</strong>
+                <span>长图模块 · 使用 42 次</span>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel asset-detail">
+            <h2>资产详情</h2>
+            <div class="asset-large">LINGO</div>
+            <div class="property-list">
+              <div><span>类型</span><strong>品牌 Logo</strong></div>
+              <div><span>权限</span><strong>全团队可用</strong></div>
+              <div><span>适用场景</span><strong>主图 / 长图 / 图集</strong></div>
+              <div><span>可替换槽位</span><strong>Logo / 色彩</strong></div>
+            </div>
+            <button class="primary-button full" type="button" data-go="task">使用到新任务</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-export" data-title="上架预览与导出" data-eyebrow="ExportJob" data-subtitle="在平台安全区和裁切规则下逐项检查，再一次性导出多平台文件。">
+        <div class="export-layout">
+          <aside class="panel platform-panel">
+            <h2>目标平台</h2>
+            <button class="platform-card is-active" type="button" data-platform="小红书"><strong>小红书</strong><span>图集 7 页 · 1080×1440</span></button>
+            <button class="platform-card" type="button" data-platform="天猫"><strong>天猫</strong><span>长图切片 · 750 宽</span></button>
+            <button class="platform-card" type="button" data-platform="京东"><strong>京东</strong><span>主图 + 详情页模块</span></button>
+            <button class="platform-card" type="button" data-platform="抖音"><strong>抖音</strong><span>信息流封面</span></button>
+            <button class="platform-card" type="button" data-platform="快手"><strong>快手</strong><span>直播封面</span></button>
+          </aside>
+
+          <section class="panel preview-panel">
+            <div class="section-head">
+              <div>
+                <h2 id="previewPanelTitle">平台预览</h2>
+                <p id="previewPanelText">模拟平台列表页、详情页位置和裁切风险。</p>
+              </div>
+              <button class="secondary-button" type="button" data-go="editor">返回编辑定位问题</button>
+            </div>
+            <div class="phone-preview">
+              <div class="phone-top"></div>
+              <div class="feed-card">
+                <div class="poster-art blue">
+                  <span>LOW OIL</span><strong>少油也酥脆</strong><em>5L 可视空气炸锅</em>
+                </div>
+                <div class="feed-copy">
+                  <strong id="feedTitle">空气炸锅新手也能做出酥脆感</strong>
+                  <span id="feedMeta">厨房好物 · 低油晚餐 · 618 新品</span>
+                </div>
+              </div>
+              <div class="safe-frame"></div>
+            </div>
+          </section>
+
+          <aside class="panel export-settings">
+            <h2>导出检查</h2>
+            <div class="check-list export-checks">
+              <div><i data-lucide="check-circle-2"></i><span>尺寸 1080×1440，无误差</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>文字可读性通过</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>原创度风险低</span></div>
+              <div class="warn"><i data-lucide="alert-circle"></i><span>封面标题靠近顶部安全区</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>缺失字体检查通过</span></div>
+            </div>
+            <h2>导出设置</h2>
+            <div class="segmented small-seg" data-segmented="export-format">
+              <button class="is-active" type="button" data-export-format="PNG">PNG</button>
+              <button type="button" data-export-format="JPG">JPG</button>
+              <button type="button" data-export-format="PSD">PSD</button>
+            </div>
+            <div class="property-list">
+              <div><span>平台数量</span><strong id="exportPlatformCount">5</strong></div>
+              <div><span>文件数量</span><strong id="exportFileCount">21</strong></div>
+              <div><span>命名规则</span><strong id="exportNaming">平台_项目_序号</strong></div>
+            </div>
+            <button class="primary-button full large" type="button" id="exportButton">一键导出 21 个文件</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-team" data-title="团队审阅与评分" data-eyebrow="Comment / ImageScore" data-subtitle="让项目备注、评分和高分沉淀回流到模板、组件和风格配方。">
+        <div class="team-layout">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2>审阅队列</h2>
+                <p>备注可绑定项目、画板、图层、锚点、长图模块、图集页面和导出版本。</p>
+              </div>
+              <button class="primary-button" type="button">发起审阅</button>
+            </div>
+            <div class="review-table">
+              <div class="table-row head"><span>项目</span><span>状态</span><span>负责人</span><span>评分</span></div>
+              <button class="table-row" type="button" data-go="editor"><span>空气炸锅 · 小红书图集</span><span class="tag warn">处理中</span><span>Min</span><span>86</span></button>
+              <button class="table-row" type="button" data-go="export"><span>洗护套装 · 天猫长图</span><span class="tag good">已通过</span><span>Qing</span><span>91</span></button>
+              <button class="table-row" type="button" data-go="results"><span>咖啡机 · 主图海报</span><span class="tag">待筛选</span><span>Leo</span><span>82</span></button>
+            </div>
+          </section>
+          <aside class="panel">
+            <h2>AI 评分维度</h2>
+            <div class="score-list">
+              <div><span>商品突出度</span><meter min="0" max="100" value="92"></meter><strong>92</strong></div>
+              <div><span>文字可读性</span><meter min="0" max="100" value="88"></meter><strong>88</strong></div>
+              <div><span>品牌一致性</span><meter min="0" max="100" value="84"></meter><strong>84</strong></div>
+              <div><span>原创度</span><meter min="0" max="100" value="86"></meter><strong>86</strong></div>
+              <div><span>图集连贯性</span><meter min="0" max="100" value="79"></meter><strong>79</strong></div>
+            </div>
+            <button class="secondary-button full" type="button" data-go="assets">保存为风格配方</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-mvp" data-title="MVP 补充判断" data-eyebrow="产品生成说明" data-subtitle="这份网站已可用于演示核心生产闭环，真实上线前还需补齐商业和风控边界。">
+        <div class="mvp-layout">
+          <section class="panel">
+            <div class="decision-card">
+              <span class="decision-badge">结论</span>
+              <h2>作为高保真前端 MVP，说明已经足够；作为真实上线 MVP，建议补齐 7 个边界。</h2>
+              <p>当前文档已经清楚定义了核心链路、页面范围、AI 生成原则、编辑器能力、原创度控制、资产模板和导出验收。缺口主要集中在工程落地、商业规则和风控边界，不影响先做可演示网站。</p>
+            </div>
+
+            <div class="supplement-grid">
+              <article class="supplement-card">
+                <strong>1. MVP 范围收敛</strong>
+                <p>首版建议明确只完整打通：商品任务、内容规划、AI 生成、结果筛选、专业编辑、预览导出。详情页切片、团队后台深权限先做轻量占位。</p>
+              </article>
+              <article class="supplement-card">
+                <strong>2. 角色与权限</strong>
+                <p>需要定义 Owner、Admin、Designer、Reviewer、Guest 的创建、编辑、导出、评论、模板保存、额度查看权限。</p>
+              </article>
+              <article class="supplement-card">
+                <strong>3. 积分计费规则</strong>
+                <p>需要补充失败退款、重试扣费、并发任务、额度不足、供应商超时和套餐权益的准确规则。</p>
+              </article>
+              <article class="supplement-card">
+                <strong>4. AI 失败与降级</strong>
+                <p>需要定义模型不可用、内容审核失败、生成超时、参考图解析失败时的状态、重试入口和替代模型策略。</p>
+              </article>
+              <article class="supplement-card">
+                <strong>5. 平台导出规格</strong>
+                <p>淘宝、天猫、京东、拼多多、抖音、小红书、快手、视频号应沉淀成可配置尺寸、命名、压缩和安全区表。</p>
+              </article>
+              <article class="supplement-card">
+                <strong>6. 数据留存策略</strong>
+                <p>需要定义项目、快照、导出包、素材、评论、AI 对话、操作历史的保存时长、容量上限和删除规则。</p>
+              </article>
+              <article class="supplement-card">
+                <strong>7. 合规与版权口径</strong>
+                <p>原创度检测是风险控制，不是法律承诺；需要明确参考图授权、企业素材归属、审计日志和高风险阻断策略。</p>
+              </article>
+            </div>
+          </section>
+
+          <aside class="panel">
+            <h2>本网站采用的 MVP 假设</h2>
+            <div class="check-list">
+              <div><i data-lucide="check-circle-2"></i><span>桌面 Web 优先，移动端只查看和评论</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>首版完整打通小红书图集和商品海报</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>Midjourney 仅展示合规占位</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>团队审阅做轻量队列，不做复杂审批流</span></div>
+              <div><i data-lucide="check-circle-2"></i><span>导出检查先覆盖尺寸、安全区、文字、原创度</span></div>
+            </div>
+            <button class="primary-button full" type="button" data-go="overview">回到工作台</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="polishModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="polishTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="polishTitle">AI 润色</h2>
+          <p>润色会保留商品主体、品牌元素和核心文字。</p>
+        </div>
+        <button class="icon-button" type="button" data-close-modal><i data-lucide="x"></i></button>
+      </div>
+      <div class="question-grid">
+        <label class="field"><span>目标平台</span><select><option>小红书</option><option>天猫</option></select></label>
+        <label class="field"><span>画面风格</span><select><option>清爽厨房</option><option>促销强视觉</option></select></label>
+        <label class="field"><span>商品占比</span><select><option>60% 左右</option><option>40% 左右</option></select></label>
+        <label class="field"><span>促销强度</span><select><option>弱促销</option><option>强促销</option></select></label>
+      </div>
+      <div class="polish-result">
+        <strong>增强点</strong>
+        <p>强化商品主体、减少背景复杂度、保留蓝色 Logo 和标题“少油也酥脆”，并补充平台安全区提示。</p>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" data-close-modal>取消</button>
+        <button class="primary-button" type="button" id="applyPolish">应用润色</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="creditsDrawer" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="creditsTitle">账户额度</h2>
+          <p>套餐和积分被弱化展示，只在需要确认成本时展开查看。</p>
+        </div>
+        <button class="icon-button" type="button" data-close-drawer><i data-lucide="x"></i></button>
+      </div>
+      <div class="credits-hero">
+        <div>
+          <span class="muted tiny">当前套餐</span>
+          <strong>Pro 团队版</strong>
+        </div>
+        <div>
+          <span class="muted tiny">可用余额</span>
+          <strong>3,240</strong>
+        </div>
+      </div>
+      <div class="property-list">
+        <div><span>本月生成任务</span><strong>186 次</strong></div>
+        <div><span>平均单次消耗</span><strong>9.8 积分</strong></div>
+        <div><span>失败重试返还</span><strong>自动返还</strong></div>
+      </div>
+      <div class="credits-list">
+        <div><span>今天 14:32</span><strong>OpenAI Images 候选图生成</strong><em>-10</em></div>
+        <div><span>今天 13:18</span><strong>Seedream 局部重绘</strong><em>-6</em></div>
+        <div><span>今天 11:42</span><strong>失败任务返还</strong><em class="good">+8</em></div>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" data-close-drawer>关闭</button>
+        <button class="primary-button" type="button">管理套餐</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
